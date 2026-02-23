@@ -1,0 +1,139 @@
+{
+  "version": "1.0.0",
+
+  "crawler": {
+    "keywords": [
+      "保险怎么买",
+      "保险求推荐",
+      "保险咨询",
+      "重疾险怎么选",
+      "宝宝保险",
+      "家庭保险",
+      "保险避坑",
+      "年金险怎么买",
+      "寿险推荐"
+    ],
+    "commentRange": {
+      "min": 10,
+      "max": 100,
+      "description": "Only crawl posts with comments in this range"
+    },
+    "searchResultsLimit": 50
+  },
+
+  "riskControl": {
+    "delayBetweenSearches": {
+      "minMs": 8000,
+      "maxMs": 15000
+    },
+    "longBreak": {
+      "afterEveryMin": 5,
+      "afterEveryMax": 8,
+      "durationMs": 60000,
+      "maxDurationMs": 120000
+    },
+    "limits": {
+      "maxSearchesPerSession": 15,
+      "maxSearchesPerHour": 20
+    },
+    "stopConditions": {
+      "onCookieExpire": true,
+      "onBlockDetected": true,
+      "onConsecutiveErrors": 3
+    },
+    "humanLikeBehavior": {
+      "enabled": true,
+      "scrollSimulation": true,
+      "randomMouseMovement": false
+    }
+  },
+
+  "classification": {
+    "title": {
+      "model": "glm-4-flash",
+      "temperature": 0.3,
+      "maxTokens": 100,
+      "negativeThreshold": "negative"
+    },
+    "comment": {
+      "model": "glm-4-flash",
+      "temperature": 0.3,
+      "maxTokens": 100,
+      "prospectThreshold": 0.6,
+      "maxCommentsPerPost": 15
+    },
+    "prompts": {
+      "titlePrompt": "你是一个保险销售内容分析师...",
+      "commentPrompt": "你是保险销售线索分析师...",
+      "promptFilePath": "./config/prompts.json"
+    }
+  },
+
+  "notification": {
+    "enabled": true,
+    "channels": {
+      "feishu": {
+        "enabled": true,
+        "receivers": ["ou_xxx"],
+        "receiverType": "open_id"
+      }
+    },
+    "leadThreshold": {
+      "minPotential": 0.5,
+      "minProspectCount": 1
+    },
+    "batchSize": 10,
+    "deduplication": {
+      "enabled": true,
+      "hoursToKeep": 24
+    }
+  },
+
+  "scheduler": {
+    "enabled": true,
+    "schedule": "0 */2 * * *",
+    "scheduleDescription": "Run every 2 hours",
+    "timezone": "Asia/Shanghai",
+    "skipIfRunning": true,
+    "retryOnFailure": {
+      "enabled": true,
+      "maxRetries": 2,
+      "delayMs": 300000
+    }
+  },
+
+  "storage": {
+    "database": {
+      "type": "sqlite",
+      "path": "./data/leads.db"
+    },
+    "retention": {
+      "postsDays": 30,
+      "leadsDays": 90,
+      "notificationsDays": 30
+    }
+  },
+
+  "logging": {
+    "level": "info",
+    "format": "json",
+    "output": {
+      "console": true,
+      "file": {
+        "enabled": true,
+        "path": "./data/logs/",
+        "rotationDays": 7
+      }
+    },
+    "aiAnalysis": {
+      "enabled": true,
+      "reportIntervalHours": 24
+    }
+  },
+
+  "cookieManagement": {
+    "validationIntervalMs": 3600000,
+    "refreshBeforeExpiryHours": 24,
+    "alertOnExpiry": true
+  }
+}

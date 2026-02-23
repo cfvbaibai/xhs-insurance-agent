@@ -1,0 +1,32 @@
+[Unit]
+Description=XHS Insurance Agent - Lead Discovery System
+Documentation=https://github.com/yourrepo/xhs-insurance-agent
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/root/xhs-insurance-agent
+
+# Environment
+EnvironmentFile=/root/xhs-insurance-agent/.env
+Environment=NODE_ENV=production
+
+# Command
+ExecStart=/usr/bin/env npx tsx src/index.ts --scheduled
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=60
+
+# Logging
+StandardOutput=append:/root/xhs-insurance-agent/data/logs/systemd-out.log
+StandardError=append:/root/xhs-insurance-agent/data/logs/systemd-error.log
+SyslogIdentifier=xhs-agent
+
+# Resource limits
+LimitNOFILE=65535
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

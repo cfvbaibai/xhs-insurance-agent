@@ -1,0 +1,3 @@
+# Claude Code ignore - files that Claude should not read
+.env
+data/cookies.json

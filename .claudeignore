@@ -1,0 +1,56 @@
+# ===========================================
+# XHS Insurance Agent - LLM Context Ignore
+# ===========================================
+# These files are excluded from LLM context to protect secrets
+# and avoid bloating the context with generated/data files.
+
+# -------------------------------------------
+# SECRETS - Never expose to LLM
+# -------------------------------------------
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# Credentials and keys
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+service-account.json
+
+# XHS session data
+data/cookies.json
+data/rate_limit.json
+
+# -------------------------------------------
+# GENERATED DATA - Not useful for LLM
+# -------------------------------------------
+data/results.json
+data/classified.json
+data/comments.json
+data/leads.json
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/logs/
+
+# -------------------------------------------
+# BUILD OUTPUT
+# -------------------------------------------
+dist/
+*.js.map
+*.d.ts
+
+# -------------------------------------------
+# DEPENDENCIES
+# -------------------------------------------
+node_modules/
+
+# -------------------------------------------
+# POC DATA FILES
+# -------------------------------------------
+poc/*.json

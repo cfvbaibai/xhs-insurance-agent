@@ -1,0 +1,45 @@
+{
+  "name": "xhs-insurance-agent",
+  "version": "1.0.0",
+  "description": "XHS Insurance Agent - Lead discovery for insurance agents",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "tsx src/index.ts --once",
+    "start:scheduled": "tsx src/index.ts --scheduled",
+    "start:background": "./scripts/start-background.sh",
+    "stop": "./scripts/stop-background.sh",
+    "build": "tsc",
+    "pm2:start": "pm2 start ecosystem.config.cjs",
+    "pm2:stop": "pm2 stop xhs-agent",
+    "pm2:logs": "pm2 logs xhs-agent",
+    "pm2:monit": "pm2 monit",
+    "poc:auth": "tsx poc/xhs_auth_test.ts",
+    "poc:crawl": "tsx poc/xhs_crawler.ts",
+    "poc:classify": "tsx poc/llm_classifier.ts",
+    "poc:notify": "tsx poc/email_notifier.ts",
+    "poc:notify:feishu": "tsx poc/feishu_notifier.ts",
+    "poc:comments": "tsx poc/comment_analyzer.ts",
+    "poc:leads": "tsx poc/lead_finder.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.29.3",
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^25.2.3",
+    "@types/node-cron": "^3.0.11",
+    "@types/nodemailer": "^7.0.10",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.6.2",
+    "dotenv": "^17.3.1",
+    "node-cron": "^4.2.1",
+    "nodemailer": "^8.0.1",
+    "playwright": "^1.58.2"
+  }
+}
